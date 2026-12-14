@@ -1,0 +1,40 @@
+import heapq
+
+def huffman(chars, freq):
+    # Create min heap
+    h = [(f, i, c) for i, (c, f) in enumerate(zip(chars, freq))]
+    heapq.heapify(h)
+    i = len(h)
+
+    # Build Huffman Tree
+    while len(h) > 1:
+        a = heapq.heappop(h)
+        b = heapq.heappop(h)
+
+        heapq.heappush(h, (a[0] + b[0], i, (a[2], b[2])))
+        i += 1
+
+    # Generate Huffman Codes
+    def code(tree, c=""):
+        if isinstance(tree, str):
+            print(tree, ":", c or "0")
+        else:
+            code(tree[0], c + "0")
+            code(tree[1], c + "1")
+
+    code(h[0][2])
+
+
+# Input
+n = int(input("Enter number of characters: "))
+chars = input("Enter characters: ").split()
+freq = list(map(int, input("Enter frequencies: ").split()))
+
+if n > 0 and len(chars) == len(freq) == n:
+    print("\nHuffman Codes:")
+    huffman(chars, freq)
+
+    print("Time Complexity: O(n log n)")
+    print("Space Complexity: O(n)")
+else:
+    print("Invalid input")
