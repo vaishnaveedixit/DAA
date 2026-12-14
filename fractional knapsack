@@ -1,0 +1,31 @@
+def fractional_knapsack(items, capacity):
+
+    items.sort(key=lambda x: x[1] / x[0], reverse=True)
+
+    total = 0
+
+    for weight, value in items:
+        if capacity >= weight:
+            capacity -= weight
+            total += value
+        else:
+            total += (value / weight) * capacity
+            break
+
+    return total
+
+
+# User Input
+n = int(input("Enter number of items: "))
+items = []
+
+for i in range(n):
+    weight = float(input("Enter weight: "))
+    value = float(input("Enter value: "))
+    items.append((weight, value))
+
+capacity = float(input("Enter knapsack capacity: "))
+
+print("Maximum Profit:", fractional_knapsack(items, capacity))
+print("Time Complexity: O(n log n)")
+print("Space Complexity: O(n)")
